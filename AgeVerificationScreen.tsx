@@ -30,21 +30,17 @@ const AgeVerificationScreen: React.FC<AgeVerificationScreenProps> = ({ onAgeVeri
       return;
     }
     
-    if (ageNum < 18) {
-      setError('You must be at least 18 years old to proceed');
-      return;
-    }
-    
-    // If valid, proceed to next screen
-    if (ageNum >= 21) {
-      onAgeVerified();
-    } else {
+    // The movie selection screen requires users to be 21 or older.
+    if (ageNum < 21) {
+      setError('You must be at least 21 years old to proceed.');
       Alert.alert(
         'Access Restricted',
         'You must be at least 21 years old to access movie selection.',
         [{ text: 'OK' }]
       );
+      return;
     }
+    onAgeVerified();
   };
 
   return (
@@ -53,7 +49,7 @@ const AgeVerificationScreen: React.FC<AgeVerificationScreenProps> = ({ onAgeVeri
       <ScrollView contentContainerStyle={styles.scrollContainer}>
         <View style={styles.card}>
           <Text style={styles.title}>Age Verification</Text>
-          <Text style={styles.subtitle}>Please confirm you are at least 18 years old to continue</Text>
+          <Text style={styles.subtitle}>Please confirm you are at least 21 years old to continue</Text>
           
           <View style={styles.inputContainer}>
             <Text style={styles.label}>Enter your age</Text>
